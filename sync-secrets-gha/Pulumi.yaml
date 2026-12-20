@@ -283,6 +283,11 @@ variables:
       function: github:getRepository
       arguments:
         fullName: conda-forge/conda-forge-webservices
+  repo-conda-smithy:
+    fn::invoke:
+      function: github:getRepository
+      arguments:
+        fullName: conda-forge/conda-smithy
   repo-docker-images:
     fn::invoke:
       function: github:getRepository
@@ -395,10 +400,11 @@ resources:
     properties:
       secretName: ${gh-org-secret-cf-admin-github-token.secretName}
       selectedRepositoryIds:
-        - ${repo-admin-requests.repoId}
         - ${repo-admin-migrations.repoId}
-        - ${repo-conda-forge-webservices.repoId}
+        - ${repo-admin-requests.repoId}
         - ${repo-conda-forge-feedstock-ops.repoId}
+        - ${repo-conda-forge-webservices.repoId}
+        - ${repo-conda-smithy.repoId}
         - ${repo-release.repoId}
 
   # Secret: CF_BOT_DH_PASSWORD
